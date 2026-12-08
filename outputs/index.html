@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f6fb" />
+  <meta name="description" content="Statia lit votre exercice de statistiques et vous guide vers une solution expliquée." />
+  <title>Statia — Comprendre les statistiques, une étape à la fois</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Statia, accueil"><span class="brand-mark">s<span>.</span></span><span>statia</span></a>
+    <nav aria-label="Navigation principale"><a class="nav-active" href="#workspace">Résoudre</a><a href="#method">Comment ça marche</a></nav>
+    <button class="help-button" id="helpBtn" type="button"><span class="help-icon">?</span> Aide</button>
+  </header>
+
+  <main id="workspace">
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> L’atelier de statistiques</div>
+      <h1>Les statistiques,<br /><span>enfin plus claires.</span></h1>
+      <p class="intro-copy">Une photo de votre exercice. Une solution qui vous explique chaque étape.</p>
+      <div class="trust-note"><span class="lock-icon">▣</span> Vos images restent sur cet appareil.</div>
+    </section>
+
+    <section class="work-card" aria-label="Espace de résolution">
+      <div class="step-heading"><div><span class="step-kicker">ÉTAPE 01</span><h2>Votre exercice</h2></div><span class="step-count">01 <i>—</i> 03</span></div>
+      <p class="card-intro">Prenez une photo ou ajoutez une capture d’écran.</p>
+      <div class="upload-grid">
+        <label class="dropzone" id="dropzone" for="imageInput">
+          <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" capture="environment" />
+          <span class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3"/></svg></span>
+          <strong>Déposez votre image ici</strong><span class="drop-hint">ou <u>parcourez vos fichiers</u></span>
+          <small>PNG, JPG ou WEBP · 10 Mo maximum</small>
+        </label>
+        <div class="or-divider"><span>ou</span></div>
+        <button class="paste-card" id="pasteBtn" type="button"><span class="paste-icon">T</span><strong>Écrivez votre exercice</strong><span>Vous pouvez aussi coller le texte directement.</span><span class="arrow">↗</span></button>
+      </div>
+
+      <div class="image-preview hidden" id="imagePreviewWrap"><img id="imagePreview" alt="Aperçu de votre exercice" /><div class="preview-meta"><strong id="fileName">Image ajoutée</strong><span id="fileSize"></span></div><button class="remove-image" id="removeImage" type="button" aria-label="Retirer l’image">×</button></div>
+      <div class="text-entry hidden" id="textEntry"><label for="exerciseText">Énoncé de l’exercice</label><textarea id="exerciseText" rows="4" placeholder="Ex. Une classe de 12 élèves a obtenu les notes suivantes : 8, 10, 12, 12, 15… Calculez la moyenne et l’écart-type."></textarea></div>
+
+      <div class="ocr-status hidden" id="ocrStatus"><span class="spinner"></span><span id="ocrStatusText">Lecture de l’image…</span></div>
+      <div class="actions"><button class="primary-button" id="readBtn" type="button" disabled>Lire l’exercice <span>→</span></button><span class="privacy-note">Traitement privé · Sans compte</span></div>
+
+      <section class="review-panel hidden" id="reviewPanel">
+        <div class="review-title"><span class="check-badge">✓</span><div><h3>Vérifiez l’énoncé</h3><p>L’OCR peut confondre certains chiffres. Corrigez si besoin.</p></div></div>
+        <textarea id="recognizedText" rows="5" aria-label="Énoncé reconnu, modifiable"></textarea>
+        <div class="review-foot"><span id="ocrConfidence">Texte modifiable avant le calcul</span><button class="solve-button" id="solveBtn" type="button">Résoudre l’exercice <span>→</span></button></div>
+      </section>
+    </section>
+
+    <section class="examples" id="method"><div class="examples-heading"><span>CE QUE STATIA SAIT FAIRE</span><span class="examples-line"></span></div><div class="topic-list"><span><i class="topic-dot lavender"></i>Statistiques descriptives</span><span><i class="topic-dot mint"></i>Probabilités</span><span><i class="topic-dot peach"></i>Lois usuelles</span><span><i class="topic-dot blue"></i>Tests & intervalles</span></div><p class="scope-note">Une première boîte à outils qui s’agrandit. Vous gardez la main sur chaque donnée et chaque étape.</p></section>
+
+    <section class="results hidden" id="results" aria-live="polite"><div class="result-top"><div><span class="step-kicker">ÉTAPE 03 · SOLUTION GUIDÉE</span><h2 id="resultTitle">Voici comment résoudre</h2></div><button class="text-button" id="editExercise" type="button">← Modifier l’énoncé</button></div><div id="resultBody"></div></section>
+
+    <footer><span>statia<span class="footer-dot">.</span> Pour apprendre, pas juste répondre.</span><span class="footer-right">Vos exercices ne sont ni envoyés ni sauvegardés.</span></footer>
+  </main>
+
+  <dialog id="helpDialog"><button class="dialog-close" id="closeHelp" aria-label="Fermer">×</button><span class="step-kicker">COMMENT ÇA MARCHE</span><h2>Un exercice, en trois étapes.</h2><ol><li><b>Ajoutez une photo</b><br />Choisissez une image nette, bien éclairée.</li><li><b>Vérifiez le texte reconnu</b><br />Corrigez les chiffres et les signes si nécessaire.</li><li><b>Suivez le raisonnement</b><br />Les méthodes et hypothèses sont affichées avec le résultat.</li></ol><p class="dialog-note">Le prototype couvre plusieurs exercices courants. Les formules manuscrites, tableaux complexes et sujets avancés peuvent nécessiter une correction ou ne pas être reconnus.</p></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
+
