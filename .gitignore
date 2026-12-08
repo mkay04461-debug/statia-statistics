@@ -1,0 +1,8 @@
+# Scratch work is not part of the deployed application.
+/work/
+
+# Local/editor files
+.DS_Store
+Thumbs.db
+*.swp
+
